@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vibe Life – Tasks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Innlogging -->
+  <form id="login" hidden>
+    <h1>Vibe Life</h1>
+    <label>Email <input name="email" type="email" required autocomplete="username"></label>
+    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+    <button>Log in</button>
+  </form>
+
+  <!-- Selve appen (vises etter innlogging) -->
+  <main id="app" hidden>
+    <header>
+      <h1>Tasks</h1>
+      <button id="logout" class="quiet">Log out</button>
+    </header>
+
+    <nav>
+      <button data-view="today">Today</button>
+      <button data-view="all">All</button>
+      <button data-view="projects">Projects</button>
+    </nav>
+
+    <div id="list"></div>
+
+    <form id="projectForm" hidden>
+      <input name="name" placeholder="New project" required>
+      <button>Add project</button>
+    </form>
+
+    <details id="editor">
+      <summary id="editorTitle">New task</summary>
+      <form id="taskForm">
+        <label>Title <input name="title" required></label>
+        <label>Project <select name="project_id"></select></label>
+        <label>Due date <input name="due_date" type="date"></label>
+        <label>Repeat
+          <select name="repeat">
+            <option value="">One-off</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </label>
+        <label>Status
+          <select name="status">
+            <option value="todo">To-do</option>
+            <option value="in_progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+        </label>
+        <label>Description <textarea name="description" rows="3"></textarea></label>
+        <button>Save task</button>
+        <button type="button" id="remove" class="quiet" hidden>Delete task</button>
+      </form>
+    </details>
+  </main>
+
+  <p id="message" role="status"></p>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
