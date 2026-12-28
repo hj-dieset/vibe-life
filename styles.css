@@ -1,24 +1,49 @@
-/* Fargene samlet ett sted: endre her for å prøve et nytt utseende */
-:root { --bg: #f3f6f5; --card: #ffffff; --text: #18302b; --accent: #1f6f5c; --line: #cfdcd8; color-scheme: light; }
+/* Fargene samlet ett sted */
+:root { --bg: #faf9f8; --side: #ffffff; --card: #ffffff; --text: #252423; --accent: #2564cf; --on: #ffffff; --line: #e1dfdd; color-scheme: light; }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #14201d; --card: #1d2d29; --text: #e6efec; --accent: #6fc3ab; --line: #34493f; color-scheme: dark; }
+  :root { --bg: #11100f; --side: #252423; --card: #252423; --text: #f3f2f1; --accent: #7aa7ff; --on: #11100f; --line: #3b3a39; color-scheme: dark; }
 }
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 36rem; padding: 1rem; font: 1rem/1.5 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+body { margin: 0; font: 1rem/1.4 system-ui, sans-serif; background: var(--bg); color: var(--text); }
 [hidden] { display: none !important; }
-header { display: flex; justify-content: space-between; align-items: center; }
-nav { display: flex; gap: .5rem; margin-bottom: 1rem; }
-form { display: grid; gap: .75rem; }
-label { display: grid; gap: .25rem; }
-input, select, textarea, button { font: inherit; color: inherit; padding: .6rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--card); }
-button { cursor: pointer; background: var(--accent); color: var(--bg); }
-nav button, button.quiet, .title { background: transparent; color: var(--text); }
-nav button.active { border-bottom: 3px solid var(--accent); }
-.row { display: flex; gap: .75rem; align-items: center; padding: .5rem 0; border-bottom: 1px solid var(--line); }
-.row input { width: 1.4rem; height: 1.4rem; accent-color: var(--accent); }
-.title { flex: 1; text-align: left; border: 0; }
-.done .title { text-decoration: line-through; opacity: .6; }
+input, select, textarea, button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: .4rem; padding: .55rem .7rem; }
+button { cursor: pointer; }
+.primary, .chips button.selected { background: var(--accent); color: var(--on); border-color: var(--accent); }
+#login { display: grid; gap: .75rem; max-width: 20rem; margin: 3rem auto; padding: 1rem; }
+
+/* Oppsett: meny til venstre, oppgaver til høyre */
+#app { display: grid; grid-template-columns: 15rem 1fr; min-height: 100vh; }
+aside { background: var(--side); border-right: 1px solid var(--line); padding: 1rem .5rem; display: flex; flex-direction: column; gap: .5rem; }
+nav { display: flex; flex-direction: column; }
+nav button { border: 0; background: transparent; text-align: left; white-space: nowrap; }
+nav button.active { background: var(--bg); color: var(--accent); font-weight: 600; }
+#logout { margin-top: auto; border: 0; }
+main { display: flex; flex-direction: column; gap: .75rem; padding: 1rem; width: 100%; max-width: 44rem; min-width: 0; }
+h1 { margin: 0; color: var(--accent); }
+
+/* Oppgaverader */
+.row { display: flex; gap: .75rem; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: .4rem; padding: .4rem .75rem; margin-bottom: .3rem; }
+.row input { appearance: none; width: 1.4rem; height: 1.4rem; padding: 0; border-radius: 50%; border: 2px solid var(--accent); flex: none; }
+.row input:checked { background: var(--accent); }
+.row input:checked::after { content: "✓"; color: var(--on); display: block; text-align: center; line-height: 1.1rem; }
+.row button { flex: 1; text-align: left; border: 0; background: transparent; }
+.done button { text-decoration: line-through; opacity: .6; }
 small { display: block; opacity: .7; }
-h2 { font-size: 1.1rem; margin: 1.25rem 0 .25rem; }
-details, #projectForm { margin-top: 1.5rem; }
-summary { cursor: pointer; font-weight: 600; margin-bottom: .75rem; }
+summary { cursor: pointer; margin: .75rem 0 .5rem; }
+
+/* Hurtiglinjen og knappene for prosjekter */
+#addForm { position: sticky; bottom: 0; margin-top: auto; display: grid; gap: .5rem; background: var(--bg); padding: .5rem 0; }
+.chips { display: flex; gap: .4rem; overflow-x: auto; }
+.chips button { white-space: nowrap; border-radius: 2rem; padding: .3rem .8rem; }
+.options { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.options .primary { margin-left: auto; }
+dialog { width: min(26rem, 94vw); background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: .6rem; }
+#editForm { display: grid; gap: .7rem; min-width: 0; }
+#editForm label { display: grid; gap: .2rem; }
+
+/* Mobil: menyen legges øverst og rulles sidelengs */
+@media (max-width: 40rem) {
+  #app { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  aside { border-right: 0; padding: .5rem; }
+  nav { flex-direction: row; overflow-x: auto; }
+}
